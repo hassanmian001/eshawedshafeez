@@ -141,6 +141,29 @@ body::before {
   z-index: 50;
 }
 
+/* ================= MUSIC BUTTON ================= */
+.music-btn {
+  position: fixed; right: 18px; bottom: 18px;
+  z-index: 60;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(36,5,13,.85);
+  box-shadow: 0 6px 20px rgba(0,0,0,.45);
+  display: grid; place-items: center;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.music-btn svg { width: 24px; height: 24px; fill: none; stroke: var(--gold-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.music-btn .ic-off { display: none; }
+.music-btn.muted .ic-on { display: none; }
+.music-btn.muted .ic-off { display: block; }
+.music-btn.playing { animation: spinPulse 2.4s ease-in-out infinite; }
+@keyframes spinPulse {
+  0%, 100% { box-shadow: 0 6px 20px rgba(0,0,0,.45), 0 0 0 0 rgba(212,175,106,.45); }
+  50% { box-shadow: 0 6px 20px rgba(0,0,0,.45), 0 0 0 10px rgba(212,175,106,0); }
+}
+
 /* ================= LAYOUT ================= */
 main { position: relative; z-index: 1; }
 

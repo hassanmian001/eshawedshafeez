@@ -5,7 +5,37 @@
   var intro = document.getElementById("intro");
   var openBtn = document.getElementById("openBtn");
 
+  /* ---------- Background music ---------- */
+  var music = document.getElementById("bgMusic");
+  var musicBtn = document.getElementById("musicBtn");
+  var fadeTimer;
+
+  function setBtn(playing) {
+    musicBtn.classList.toggle("playing", playing);
+    musicBtn.classList.toggle("muted", !playing);
+    musicBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+  }
+
+  function playMusic() {
+    clearInterval(fadeTimer);
+    music.volume = 0;
+    var p = music.play();
+    if (p && p.catch) p.catch(function () { setBtn(false); });
+    setBtn(true);
+    fadeTimer = setInterval(function () {
+      music.volume = Math.min(0.7, music.volume + 0.05);
+      if (music.volume >= 0.7) clearInterval(fadeTimer);
+    }, 150);
+  }
+
+  musicBtn.addEventListener("click", function () {
+    if (music.paused) playMusic();
+    else { clearInterval(fadeTimer); music.pause(); setBtn(false); }
+  });
+
   function openInvite() {
+    musicBtn.hidden = false;
+    playMusic();
     intro.classList.add("open");
     document.body.classList.remove("locked");
     startPetals();
