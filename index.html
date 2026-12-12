@@ -93,11 +93,12 @@
   <section id="hero" class="hero is-closed" role="button" tabindex="0" aria-label="Tap to open the wedding invitation">
     <div class="stage">
       <div class="stage-glow"></div>
+      <div class="light-rays" aria-hidden="true"></div>
 
       <!-- gold arched frame -->
       <svg class="gold-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M6,99.5 L6,28 C6,9 30,3 50,3 C70,3 94,9 94,28 L94,99.5" fill="none" stroke="url(#gGold)" stroke-width="2.6" vector-effect="non-scaling-stroke"/>
-        <path d="M8.6,99.5 L8.6,29 C8.6,11.5 31,6 50,6 C69,6 91.4,11.5 91.4,29 L91.4,99.5" fill="none" stroke="#c9a35f" stroke-opacity=".55" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="frame-line" d="M6,99.5 L6,28 C6,9 30,3 50,3 C70,3 94,9 94,28 L94,99.5" fill="none" stroke="url(#gGold)" stroke-width="2.6" vector-effect="non-scaling-stroke"/>
+        <path class="frame-line thin" d="M8.6,99.5 L8.6,29 C8.6,11.5 31,6 50,6 C69,6 91.4,11.5 91.4,29 L91.4,99.5" fill="none" stroke="#c9a35f" stroke-opacity=".55" stroke-width="1" vector-effect="non-scaling-stroke"/>
       </svg>
 
       <!-- chandelier -->
@@ -149,9 +150,9 @@
       <div class="roses-cluster br" data-cluster="2" aria-hidden="true"></div>
       <div class="roses bottom" data-garland="hero-bottom" aria-hidden="true"></div>
 
-      <!-- curtains that open -->
-      <div class="curtain left" aria-hidden="true"></div>
-      <div class="curtain right" aria-hidden="true"></div>
+      <!-- curtains that open (drawn on canvas by script.js) -->
+      <canvas id="curtainCanvas" class="curtain-canvas" aria-hidden="true"></canvas>
+      <canvas id="dustCanvas" class="dust-canvas" aria-hidden="true"></canvas>
 
       <div class="opening-mark" aria-hidden="true">
         <span class="opening-ring"></span>
@@ -164,27 +165,27 @@
 
       <!-- invitation text -->
       <div class="hero-content">
-        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-        <div class="hero-divider"><span>✦</span></div>
-        <p class="hero-welcome">We request the honour of your<br>presence at the wedding of</p>
+        <p class="bismillah seq" style="--d:2.10s" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <div class="hero-divider seq" style="--d:2.40s"><span>✦</span></div>
+        <p class="hero-welcome seq" style="--d:2.70s">We request the honour of your<br>presence at the wedding of</p>
 
         <div class="couple-names">
-          <div>
+          <div class="seq" style="--d:3.00s">
             <h1>Esha Mazhar</h1>
             <p>Daughter of</p>
             <small>Mr. &amp; Mrs. Mazhar Hussain</small>
           </div>
-          <span class="name-ampersand">&amp;</span>
-          <div>
+          <span class="name-ampersand seq" style="--d:3.30s">&amp;</span>
+          <div class="seq" style="--d:3.60s">
             <h1>M. Abdul Hafeez Ch</h1>
             <p>Son of</p>
             <small>Mr. Abdul Waheed Ch</small>
           </div>
         </div>
 
-        <p class="hero-closing">as they begin their forever in<br>faith and love.</p>
+        <p class="hero-closing seq" style="--d:3.90s">as they begin their forever in<br>faith and love.</p>
 
-        <a class="scroll-cue" href="#welcome"><span>Scroll</span><i aria-hidden="true"></i></a>
+        <a class="scroll-cue seq" style="--d:4.20s" href="#welcome"><span>Scroll</span><i aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
