@@ -9,6 +9,8 @@
   var music = document.getElementById("bgMusic");
   var musicBtn = document.getElementById("musicBtn");
   var fadeTimer;
+  var CHORUS_START = 53;   // seconds: where the song starts on first open
+  var startedOnce = false;
 
   function setBtn(playing) {
     musicBtn.classList.toggle("playing", playing);
@@ -19,6 +21,13 @@
   function playMusic() {
     clearInterval(fadeTimer);
     music.volume = 0;
+    if (!startedOnce) {
+      startedOnce = true;
+      if (music.readyState >= 1) music.currentTime = CHORUS_START;
+      else music.addEventListener("loadedmetadata", function () {
+        music.currentTime = CHORUS_START;
+      }, { once: true });
+    }
     var p = music.play();
     if (p && p.catch) p.catch(function () { setBtn(false); });
     setBtn(true);
